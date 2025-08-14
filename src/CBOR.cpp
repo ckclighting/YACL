@@ -965,11 +965,11 @@ void CBOR::get_string(char* str) const
 	str[len_str] = '\0';
 }
 
-void CBOR::get_string(String& str) const
+void CBOR::get_string(std::string& str) const
 {
 	size_t len_str = get_string_len();
 
-	str.reserve(length() + len_str);
+	str.reserve(len_str);
 
 	str = "";
 	for (const uint8_t* i=get_const_buffer_begin() + compute_type_num_len(len_str)
@@ -979,9 +979,9 @@ void CBOR::get_string(String& str) const
 	}
 }
 
-String CBOR::to_string() const
+std::string CBOR::to_string() const
 {
-	String str;
+	std::string str;
 
 	get_string(str);
 
