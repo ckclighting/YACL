@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
-#include <WString.h>
+#include <string>
 
 #define CBOR_TYPE_MASK 0xE0
 #define CBOR_INFO_BITS 0x1F
@@ -828,20 +828,18 @@ class CBOR
 		//! When this CBOR object is a CBOR STRING, copies it to this one passed as a parameter.
 		/*!
 		 * Behavior of this function when this CBOR object is not a string is undefined.
-		 * The string passed as a paramter must have enough capacity to store
-		 * the string, otherwise, memory corruption will occur.
 		 *
-		 * \param str Buffer into which this CBOR string is copied.
+		 * \param str Reference to the std::string into which this CBOR string is copied.
 		 */
-		void get_string(String& str) const;
+		void get_string(std::string& str) const;
 
-		//! When this CBOR object is a CBOR STRING, return this string as an Arduino String object.
+		//! When this CBOR object is a CBOR STRING, return this string as a std::string object.
 		/*!
 		 * Behavior of this function when this CBOR object is not a string is undefined.
 		 *
-		 * \returns this CBOR string as an Arduino String object.
+		 * \returns this CBOR string as a std::string object.
 		 */
-		String to_string() const;
+		std::string to_string() const;
 
 		//! When this CBOR object is a CBOR BYTE STRING, returns this byte string length.
 		/*!
