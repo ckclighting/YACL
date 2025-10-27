@@ -862,6 +862,12 @@ class CBOR
 		 */
 		void get_bytestring(uint8_t* bytestr) const;
 
+		//! When this CBOR object is a CBOR BYTE STRING, return the data by pointer.
+		/*!
+		 * Behavior of this function when this CBOR object is not a byte string is undefined.
+		 */
+		const uint8_t* get_bytestring() const;
+
 		//! When this CBOR object is a CBOR TAG, return the tag value.
 		/*!
 		 * Output of this operator when this CBOR object is not a CBOR TAG

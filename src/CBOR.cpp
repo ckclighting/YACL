@@ -996,6 +996,12 @@ void CBOR::get_bytestring(uint8_t* bytestr) const
 			len_bytestr*sizeof(uint8_t));
 }
 
+const uint8_t* CBOR::get_bytestring() const
+{
+    size_t len_bytestr = get_bytestring_len();
+
+    return get_const_buffer_begin() + compute_type_num_len(len_bytestr);
+}
 
 size_t CBOR::get_tag_value() const
 {
